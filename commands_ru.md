@@ -1,5 +1,32 @@
 # Команды
 
+## Привратник
+* Команда: `setWelcomeSetting <channel_id|channel_mention> <template_message>`
+* Описание: ?
+* Пример:
+    ```
+    .setWelcomeSetting #🚪-проходная
+    <@userMention>, добро пожаловать в "Веселый носок". Расскажи немного о себе, и @Чулок-привратник впустит тебя.
+    ```
+***
+* Команда: `setWelcomeLogSetting <channel_id|channel_mention> <template_message>`
+* Описание: ?
+* Пример:
+    ```
+    .setWelcomeLogSetting #🚪-проходная
+    <@userMention> заходит на сервер...
+    ```
+***
+* Команда: `setWelcomeLeaveSetting <channel_id|channel_mention> <template_message>`
+* Описание: ?
+* Пример:
+    ```
+    .setWelcomeLeaveSetting #🚪-проходная
+    <@userMention>(<@userName>) уходит с сервера.
+    ```
+***
+
+
 ## Управление
 
 ### Отправить сообщение
