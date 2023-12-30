@@ -6,7 +6,7 @@
 
 Структура проекта:
 ```bash
-.
+$proj_path
 ├── deploy
 │   ├── файлы проекта
 │   ├── .env # скопированный .env
@@ -14,7 +14,7 @@
 └── .env
 ```
 
-Все ошибки пишутся в `nohup.out`.
+Лог программы пишется в `$proj_path/deploy/nohup.out`.
 
 ## Начальная установка и запуск
 
@@ -28,13 +28,16 @@
 
 * заполнить и установить переменные окружения для текущей сессии:
   ```bash
+  proj_path=agent-discord-bot # путь к папке проекта
+  proj_app=agent-discord-bot # имя исполняемого файла проекта
+  github_proj_name=agent-discord-bot # название проекта на GitHub'е `https://api.github.com/repos/gretmn102/$github_proj_name/actions/artifacts`
   github_workflow_token=$TODO # токен GitHub'а с правами чтения артефактов
   ```
 
 * создать папку проекта
   ```bash
-  mkdir agent-discord-bot
-  cd agent-discord-bot
+  mkdir $proj_path
+  cd $proj_path
   ```
 
 * Создать папку `deploy`:
@@ -48,7 +51,7 @@
   curl \
     -H "Accept: application/vnd.github+json" \
     -H "X-GitHub-Api-Version: 2022-11-28" \
-    https://api.github.com/repos/gretmn102/agent-discord-bot/actions/artifacts | \
+    https://api.github.com/repos/gretmn102/$github_proj_name/actions/artifacts | \
   jq -r '.artifacts[0].archive_download_url' | \
   curl \
     -H "Accept: application/vnd.github+json" \
@@ -61,7 +64,7 @@
 
 * разрешить запуска исполняемого файла для текущего пользователя:
   ```bash
-  chmod u+x agent-discord-bot
+  chmod u+x $proj_app
   ```
 
 * `cd ..`
@@ -90,16 +93,16 @@
 * перейти в `deploy` и запустить программу:
   ```bash
   cd deploy
-  nohup ./agent-discord-bot &
+  nohup ./$proj_app &
   ```
 
 ## Обновление
 
 ```sh
 # прибить процесс программы:
-ps ax | grep agent-discord-bot | grep -v grep | awk '{ print $1 }' | xargs -n1 kill
+ps ax | grep $proj_app | grep -v grep | awk '{ print $1 }' | xargs -n1 kill
 
-cd ~/agent-discord-bot/deploy
+cd ~/$proj_path/deploy
 
 rm -r -f * .*
 
@@ -107,7 +110,7 @@ rm -r -f * .*
 curl \
   -H "Accept: application/vnd.github+json" \
   -H "X-GitHub-Api-Version: 2022-11-28" \
-  https://api.github.com/repos/gretmn102/agent-discord-bot/actions/artifacts | \
+  https://api.github.com/repos/gretmn102/$github_proj_name/actions/artifacts | \
 jq -r '.artifacts[0].archive_download_url' | \
 curl \
   -H "Accept: application/vnd.github+json" \
@@ -117,9 +120,9 @@ curl \
   --url "$(</dev/stdin)" |\
 bsdtar -xf-
 
-chmod u+x agent-discord-bot
+chmod u+x $proj_app
 
 cp ../.env .env
 
-nohup ./agent-discord-bot &
+nohup ./$proj_app &
 ```
